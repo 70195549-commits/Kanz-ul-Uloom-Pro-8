@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANZ-UL-ULOOM V6.0 — Complete Knowledge & Engineering Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-card-hover: rgba(22, 33, 56, 0.96);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(245, 185, 66, 0.38);
+      --border-cyan: rgba(34, 211, 238, 0.38);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.15);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.15);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-urdu: 'Noto Nastaliq Urdu', 'Amiri', serif;
+      --font-arabic: 'Amiri', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(245, 185, 66, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    body.urdu-mode { font-family: var(--font-urdu); }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Left Slim Dock */
+    .side-dock {
+      width: 72px;
+      background: rgba(8, 13, 24, 0.95);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+    }
+
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.25), rgba(34, 211, 238, 0.25));
+      border: 1px solid var(--border-gold);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 1.3rem; color: var(--gold);
+      margin-bottom: 10px; cursor: pointer;
+    }
+
+    .dock-btn {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); cursor: pointer;
+      display: grid; place-items: center; font-size: 1.15rem;
+      transition: all 0.2s; position: relative;
+    }
+
+    .dock-btn:hover, .dock-btn.active {
+      background: var(--cyan-soft); color: var(--cyan);
+      border-color: var(--border-cyan);
+    }
+
+    .dock-spacer { flex: 1; }
+
+    .main-area {
+      flex: 1; padding: 20px 28px 44px;
+      max-width: 1500px; margin: 0 auto; width: 100%;
+    }
+
+    /* Top Command Bar */
+    .top-bar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.45rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--gold), #fde68a, var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title span { font-size: 0.78rem; color: var(--text-muted); display: block; }
+
+    .search-box { flex: 1; min-width: 260px; max-width: 460px; position: relative; }
+    .search-box input {
+      width: 100%; background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle); border-radius: 12px;
+      padding: 11px 44px 11px 16px; color: #fff; font-size: 0.9rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--cyan); }
+    .search-kbd {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 0.72rem; color: var(--text-muted); background: rgba(255,255,255,0.07);
+      padding: 2px 7px; border-radius: 6px; font-family: var(--font-mono);
+    }
+
+    .status-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .pill {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-subtle);
+      padding: 8px 13px; border-radius: 10px; font-size: 0.82rem;
+      display: flex; align-items: center; gap: 6px; cursor: pointer;
+    }
+    .pill.gold { border-color: var(--border-gold); color: var(--gold); }
+    .pill.cyan { border-color: var(--border-cyan); color: var(--cyan); }
+
+    /* Views */
+    .view-section { display: none; animation: fadeIn 0.25s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Home Bento Grid */
+    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .bento-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 24px; backdrop-filter: blur(16px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 255px; transition: transform 0.2s, border-color 0.2s;
+    }
+    .bento-card:hover { transform: translateY(-2px); background: var(--bg-card-hover); }
+    .bento-card.gold-glow { border-color: var(--border-gold); }
+    .bento-card.cyan-glow { border-color: var(--border-cyan); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .card-badge {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; padding: 4px 10px; border-radius: 999px;
+      display: inline-block; margin-bottom: 8px;
+    }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+
+    .card-arabic { font-family: var(--font-arabic); font-size: 1.35rem; color: var(--gold); margin-bottom: 4px; }
+    .card-title { font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .card-desc { font-size: 0.88rem; color: var(--text-muted); max-width: 360px; }
+
+    .progress-ring {
+      width: 90px; height: 90px; border-radius: 50%;
+      display: grid; place-items: center; position: relative; flex-shrink: 0;
+    }
+    .ring-gold { background: conic-gradient(var(--gold) 0% 74%, rgba(255,255,255,0.08) 74% 100%); }
+    .ring-cyan { background: conic-gradient(var(--cyan) 0% 62%, rgba(255,255,255,0.08) 62% 100%); }
+    .ring-emerald { background: conic-gradient(var(--emerald) 0% 92%, rgba(255,255,255,0.08) 92% 100%); }
+    .progress-ring::before {
+      content: ""; position: absolute; width: 70px; height: 70px;
+      border-radius: 50%; background: #0d1424;
+    }
+    .ring-text { position: relative; z-index: 1; text-align: center; line-height: 1.1; }
+    .ring-text strong { display: block; font-size: 1.05rem; font-weight: 800; }
+    .ring-text small { font-size: 0.65rem; color: var(--text-muted); }
+
+    .card-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle);
+      gap: 12px; flex-wrap: wrap;
+    }
+    .mini-stats { display: flex; gap: 16px; font-size: 0.8rem; color: var(--text-muted); }
+    .mini-stats strong { color: #fff; display: block; font-size: 0.95rem; }
+
+    .btn-primary {
+      padding: 10px 18px; border-radius: 11px; border: none;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;
+    }
+    .btn-gold { background: linear-gradient(135deg, #f5b942, #d97706); color: #090d16; }
+    .btn-cyan { background: linear-gradient(135deg, #22d3ee, #0284c7); color: #05111a; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #04130d; }
+    .btn-outline {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle);
+      color: var(--text-main); padding: 8px 13px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .ai-chat-box {
+      background: rgba(7, 11, 20, 0.72); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 12px; margin: 12px 0;
+      font-size: 0.85rem; min-height: 82px; max-height: 115px; overflow-y: auto;
+    }
+    .ai-input-row { display: flex; gap: 8px; }
+    .ai-input-row input {
+      flex: 1; background: rgba(15, 23, 42, 0.95); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 9px 12px; color: #fff; font-size: 0.85rem; outline: none;
+    }
+
+    .quick-tools-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px;
+    }
+    .tool-tile {
+      background: rgba(13, 20, 36, 0.85); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 14px 16px; display: flex; align-items: center;
+      gap: 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .tool-tile:hover { border-color: var(--border-gold); }
+    .tool-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--gold-soft);
+      color: var(--gold); display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0;
+    }
+
+    /* INTERIOR PORTAL */
+    .portal-header {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px; margin-bottom: 18px;
+    }
+    .folder-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border-subtle);
+      background: var(--bg-card); color: var(--text-muted); font-weight: 700;
+      font-size: 0.88rem; cursor: pointer;
+    }
+    .tab-btn.active.sacred { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+    .tab-btn.active.kids { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); }
+    .tab-btn.active.tech { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+
+    .sub-feature-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+      padding: 12px; background: rgba(13, 20, 36, 0.75);
+      border: 1px solid var(--border-subtle); border-radius: 14px;
+    }
+
+    .interior-workspace {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px;
+    }
+    .panel-box {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 18px; padding: 20px;
+    }
+    .panel-title {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px; max-height: 610px; overflow-y: auto; padding-right: 4px;
+    }
+    .book-card {
+      background: rgba(10, 16, 30, 0.92); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 13px; display: flex; flex-direction: column;
+      justify-content: space-between; transition: all 0.2s;
+    }
+    .book-card:hover, .book-card.selected-book {
+      border-color: var(--gold); box-shadow: 0 0 18px rgba(245, 185, 66, 0.14);
+    }
+    .book-cover {
+      height: 108px; border-radius: 10px; padding: 11px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .cover-gold { background: linear-gradient(145deg, #1e293b, #0f172a); border-color: var(--border-gold); }
+    .cover-cyan { background: linear-gradient(145deg, #0e7490, #0f172a); border-color: var(--border-cyan); }
+    .cover-emerald { background: linear-gradient(145deg, #065f46, #0f172a); border-color: rgba(16, 185, 129, 0.45); }
+
+    .book-tag { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold); font-weight: 700; }
+    .book-title { font-size: 0.9rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .book-author { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px; }
+    .book-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-sm { padding: 6px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: none; text-align: center; }
+
+    /* Interactive Multi-Chapter Reader */
+    .chapter-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(9, 14, 26, 0.9); border: 1px solid var(--border-subtle);
+      padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
+    }
+    .chapter-badge { font-size: 0.82rem; font-weight: 700; color: var(--gold); }
+
+    .reader-page {
+      background: #080d19; border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 18px; min-height: 270px; max-height: 360px;
+      overflow-y: auto; font-size: 0.95rem; line-height: 1.75; color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .reader-page .arabic-verse {
+      font-family: var(--font-arabic); font-size: 1.55rem; color: var(--gold);
+      text-align: right; direction: rtl; margin: 10px 0; display: block;
+    }
+
+    /* Code Block with Copy Button */
+    .code-wrapper {
+      background: #04070e; border: 1px solid var(--border-cyan);
+      border-radius: 10px; margin: 12px 0; overflow: hidden;
+    }
+    .code-header {
+      background: rgba(34, 211, 238, 0.1); padding: 6px 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: var(--cyan); font-family: var(--font-mono);
+    }
+    .code-body {
+      padding: 12px; font-family: var(--font-mono); font-size: 0.8rem;
+      color: #a5f3fc; overflow-x: auto; white-space: pre;
+    }
+
+    /* Real Audio Player Bar */
+    .audio-bar {
+      background: rgba(245, 185, 66, 0.1); border: 1px solid var(--border-gold);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .audio-bar audio { height: 32px; max-width: 260px; }
+
+    /* Interactive Qaida Grid */
+    .qaida-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0;
+    }
+    .qaida-tile {
+      background: #111b30; border: 1px solid var(--border-cyan);
+      border-radius: 12px; padding: 12px; text-align: center; cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .qaida-tile:hover { transform: scale(1.04); background: #182642; }
+    .qaida-tile .harf { font-family: var(--font-arabic); font-size: 2rem; color: var(--gold); display: block; }
+
+    .notes-area textarea {
+      width: 100%; background: #080d19; border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 10px; color: #fff; font-size: 0.85rem;
+      min-height: 68px; resize: vertical; margin-bottom: 8px;
+    }
+    .saved-notes-list { font-size: 0.8rem; color: var(--text-muted); max-height: 85px; overflow-y: auto; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 6, 14, 0.84);
+      backdrop-filter: blur(8px); display: none; place-items: center; z-index: 100; padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      background: #0f172a; border: 1px solid var(--border-gold);
+      border-radius: 20px; max-width: 580px; width: 100%; padding: 26px;
+    }
+    .flashcard-box {
+      background: linear-gradient(145deg, #16223b, #0b1221);
+      border: 1px solid var(--border-cyan); border-radius: 16px;
+      padding: 32px 20px; text-align: center; min-height: 170px;
+      display: grid; place-items: center; cursor: pointer; margin: 16px 0;
+      font-size: 1.12rem; font-weight: 700;
+    }
+    .cert-preview {
+      border: 3px double var(--gold); background: radial-gradient(circle, #172036 0%, #090e1a 100%);
+      padding: 24px; border-radius: 14px; text-align: center; margin: 14px 0;
+    }
+
+    @media (max-width: 1024px) {
+      .bento-grid, .interior-workspace { grid-template-columns: 1fr; }
+      .quick-tools-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .app-shell { flex-direction: column; }
+      .side-dock { width: 100%; height: auto; flex-direction: row; justify-content: space-around; padding: 10px; position: static; }
+      .brand-mark, .dock-spacer { display: none; }
+      .main-area { padding: 16px; }
+      .quick-tools-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Left Slim Navigation Dock -->
+  <aside class="side-dock">
+    <div class="brand-mark" onclick="showHome()" title="Kanz-ul-Uloom Home">ك</div>
+    <button class="dock-btn active" id="nav-home" onclick="showHome()" title="Home Sanctuary">🏠</button>
+    <button class="dock-btn" id="nav-sacred" onclick="openPortal('sacred')" title="Sacred Sciences & Books">🕌</button>
+    <button class="dock-btn" id="nav-kids" onclick="openPortal('kids')" title="Kids Global Academy">🌟</button>
+    <button class="dock-btn" id="nav-tech" onclick="openPortal('tech')" title="Robotics, AI & Coding">🤖</button>
+    <button class="dock-btn" onclick="openModal('flashcards-modal')" title="Spaced Flashcards">🗂️</button>
+    <button class="dock-btn" id="nav-quiz" onclick="openModal('quiz-modal')" title="Live Quiz & Gold Certificate">🏆</button>
+    <div class="dock-spacer"></div>
+    <button class="dock-btn" onclick="toggleLanguage()" title="Urdu / English Toggle">🌐</button>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main-area">
+    <!-- Top Command Bar -->
+    <header class="top-bar">
+      <div class="brand-title">
+        <h1>KANZ-UL-ULOOM V6.0</h1>
+        <span data-en="Complete Digital Library, Quran Studio & Engineering Sanctuary" data-ur="مکمل ڈیجیٹل لائبریری، قرآن اسٹوڈیو اور انجینئرنگ سینکچوری">Complete Digital Library, Quran Studio & Engineering Sanctuary</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="global-search" placeholder="Search any book, Surah, Hadith, ESP32, Python, AI..." onkeyup="handleSearch(event)" />
+        <span class="search-kbd">Ctrl+K</span>
+      </div>
+
+      <div class="status-pills">
+        <div class="pill gold">🌙 Jumada II 26, 1448 AH</div>
+        <div class="pill" onclick="toggleTimer()">⏱️ Focus: <strong id="timer-display">25:00</strong></div>
+        <div class="pill cyan" onclick="toggleLanguage()">🌐 <strong id="lang-label">EN / اردو</strong></div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         VIEW 1: FRONT PAGE (FUTURISTIC MIDNIGHT AI SANCTUARY)
+         ========================================================= -->
+    <section id="home-view" class="view-section active">
+      <div class="bento-grid">
+        <!-- Card 1: Sacred Sciences -->
+        <article class="bento-card gold-glow">
+          <div class="card-top">
+            <div>
+              <span class="card-badge badge-gold" data-en="Sacred Sciences" data-ur="علومِ دینیہ">Sacred Sciences</span>
+              <div class="card-arabic">كَنْزُ الْعُلُوم</div>
+              <h2 class="card-title" data-en="Kanz-ul-Uloom Portal" data-ur="قرآن، حدیث اور فقہ">Kanz-ul-Uloom Portal</h2>
+              <p class="card-desc" data-en="Real MP3 Audio Tilawat Studio, Multi-Chapter Tafsir, Sahih Bukhari, Muslim, Seerat & Fiqh Volumes." data-ur="اصلی آڈیو تلاوت اسٹوڈیو، ملٹی چیپٹر تفسیر، صحیح بخاری، مسلم، سیرت اور فقہ کی مکمل کتابیں۔">
+                Real MP3 Audio Tilawat Studio, Multi-Chapter Tafsir, Sahih Bukhari, Muslim, Seerat & Fiqh Volumes.
+              </p>
+            </div>
+            <div class="progress-ring ring-gold">
+              <div class="ring-text">
+                <strong style="color:var(--gold)">74%</strong>
+                <small>Studied</small>
+              </div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="mini-stats">
+              <div><strong>8 Books</strong>Multi-Chapter</div>
+              <div><strong>MP3</strong>Audio Tilawat</div>
+              <div><strong>Live</strong>Tafsir</div>
+            </div>
+            <button class="btn-primary btn-gold" onclick="openPortal('sacred')" data-en="Enter Sanctuary →" data-ur="لائبریری کھولیں ←">Enter Sanctuary →</button>
+          </div>
+        </article>
+
+        <!-- Card 2: Kids Global Academy -->
+        <article class="bento-card cyan-glow">
+          <div class="card-top">
+            <div>
+              <span class="card-badge badge-cyan" data-en="Kids Academy" data-ur="گلستانِ اطفال">Kids Academy</span>
+              <div class="card-arabic">گُلِسْتَانِ أَطْفَال</div>
+              <h2 class="card-title" data-en="Gulistan-e-Atfal" data-ur="بچوں کی اسلامی و سائنسی اکیڈمی">Gulistan-e-Atfal</h2>
+              <p class="card-desc" data-en="Clickable Audio Qaida, Full Prophets' Stories, 40 Masnoon Duas, Kids Science & Interactive Mini-Quiz." data-ur="آواز والا نورانی قاعدہ، انبیاء کے مکمل قصے، مسنون دعائیں، سائنس اور بچوں کا کوئز۔">
+                Clickable Audio Qaida, Full Prophets' Stories, 40 Masnoon Duas, Kids Science & Interactive Mini-Quiz.
+              </p>
+            </div>
+            <div class="progress-ring ring-cyan">
+              <div class="ring-text">
+                <strong style="color:var(--cyan)">62%</strong>
+                <small>Stars</small>
+              </div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="mini-stats">
+              <div><strong>6 Books</strong>Full Stories</div>
+              <div><strong>Audio</strong>Qaida</div>
+              <div><strong>18</strong>Badges</div>
+            </div>
+            <button class="btn-primary btn-cyan" onclick="openPortal('kids')" data-en="Enter Kids Zone →" data-ur="بچوں کا پورٹل ←">Enter Kids Zone →</button>
+          </div>
+        </article>
+
+        <!-- Card 3: Robotics, AI & Engineering -->
+        <article class="bento-card cyan-glow">
+          <div class="card-top">
+            <div>
+              <span class="card-badge badge-emerald" data-en="Engineering & AI" data-ur="آفاق التقنیہ">Engineering & AI</span>
+              <div class="card-arabic">آفَاقُ التَّقْنِيَة</div>
+              <h2 class="card-title" data-en="Afaq-ut-Taqniyah" data-ur="روبوٹکس، اے آئی اور کوڈنگ لیب">Afaq-ut-Taqniyah</h2>
+              <p class="card-desc" data-en="15+ Working Copyable Codes across ESP32 IoT, Robotics PID, Python Automation, LLMs & RAG." data-ur="ای ایس پی 32، روبوٹکس، پائتھن اور اے آئی کے 15 سے زائد مکمل کاپی ایبل کوڈز اور سرکٹ ڈایاگرام۔">
+                15+ Working Copyable Codes across ESP32 IoT, Robotics PID, Python Automation, LLMs & RAG.
+              </p>
+            </div>
+            <div class="progress-ring ring-emerald">
+              <div class="ring-text">
+                <strong style="color:var(--emerald)">92%</strong>
+                <small>Lab Ready</small>
+              </div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="mini-stats">
+              <div><strong>6 Books</strong>18 Chapters</div>
+              <div><strong>15+</strong>Copy Codes</div>
+              <div><strong>Circuits</strong>Pinouts</div>
+            </div>
+            <button class="btn-primary btn-emerald" onclick="openPortal('tech')" data-en="Enter Tech Lab →" data-ur="ٹیک لیب کھولیں ←">Enter Tech Lab →</button>
+          </div>
+        </article>
+
+        <!-- Card 4: Hidayah AI Mentor Widget -->
+        <article class="bento-card gold-glow">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="card-badge badge-gold">✨ Hidayah AI Knowledge Search</span>
+              <span style="font-size:0.75rem; color:var(--emerald);">● Connected to Library</span>
+            </div>
+            <h2 class="card-title" style="font-size:1.25rem;" data-en="Ask Anything from Books & Code" data-ur="کتابوں اور کوڈنگ سے کچھ بھی پوچھیں">Ask Anything from Books & Code</h2>
+            <div class="ai-chat-box" id="ai-chat-log">
+              <strong style="color:var(--gold);">Hidayah AI:</strong> Assalamu Alaikum! Type any topic (e.g., <em>Surah Mulk, Bukhari, ESP32 Wi-Fi, RAG, Python, Ibrahim</em>) to search all chapters instantly.
+            </div>
+          </div>
+          <div class="ai-input-row">
+            <input type="text" id="ai-prompt-input" placeholder="Search chapters or ask Hidayah AI..." onkeypress="if(event.key==='Enter') askMentor()" />
+            <button class="btn-primary btn-gold" onclick="askMentor()">Search</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Quick Study Tools Strip -->
+      <div class="quick-tools-strip">
+        <div class="tool-tile" onclick="openModal('quiz-modal')">
+          <div class="tool-icon">🏆</div>
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Live Quiz & Certificate</strong>
+            <small style="color:var(--text-muted); font-size:0.76rem;">Download Gold Transcript</small>
+          </div>
+        </div>
+        <div class="tool-tile" onclick="openModal('flashcards-modal')">
+          <div class="tool-icon" style="background:var(--cyan-soft); color:var(--cyan);">🗂️</div>
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Spaced Flashcards</strong>
+            <small style="color:var(--text-muted); font-size:0.76rem;">Active-Recall Memory Deck</small>
+          </div>
+        </div>
+        <div class="tool-tile" onclick="openPortal('sacred', 'quran-studio')">
+          <div class="tool-icon" style="background:var(--emerald-soft); color:var(--emerald);">🔊</div>
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Real MP3 Quran Studio</strong>
+            <small style="color:var(--text-muted); font-size:0.76rem;">Sheikh Mishary Tilawat</small>
+          </div>
+        </div>
+        <div class="tool-tile" onclick="openPortal('sacred', 'bookmarks')">
+          <div class="tool-icon">🔖</div>
+          <div>
+            <strong style="display:block; font-size:0.9rem;">Saved Study Notes</strong>
+            <small style="color:var(--text-muted); font-size:0.76rem;" id="notes-count-label">Offline Bookmarks Ready</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: INTERIOR LIBRARY & MULTI-CHAPTER STUDY PORTAL
+         ========================================================= -->
+    <section id="portal-view" class="view-section">
+      <div class="portal-header">
+        <button class="btn-outline" onclick="showHome()">← Back to Sanctuary Home</button>
+        <div class="folder-tabs">
+          <button class="tab-btn sacred active" id="tab-sacred" onclick="switchFolder('sacred')">🕌 Sacred Sciences (8 Books)</button>
+          <button class="tab-btn kids" id="tab-kids" onclick="switchFolder('kids')">🌟 Kids Academy (6 Books)</button>
+          <button class="tab-btn tech" id="tab-tech" onclick="switchFolder('tech')">🤖 Robotics, AI & Coding (15+ Codes)</button>
+        </div>
+      </div>
+
+      <!-- Sub-feature Studio Bar -->
+      <div class="sub-feature-bar" id="studio-controls"></div>
+
+      <!-- Split Workspace -->
+      <div class="interior-workspace">
+        <!-- Left Panel: Books Shelf -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span id="shelf-heading">📚 Digital Library</span>
+            <span style="font-size:0.78rem; color:var(--gold);" id="book-counter">Volumes</span>
+          </div>
+          <div class="books-grid" id="books-grid"></div>
+        </div>
+
+        <!-- Right Panel: Multi-Chapter Interactive Reader -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span id="reader-book-title">📖 Book Reader</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-outline" onclick="speakReaderText()" title="Listen with Voice Reader">🔊 Listen</button>
+              <button class="btn-outline" onclick="highlightSelectedText()" title="Highlight Selected Text">🖍️ Highlight</button>
+              <button class="btn-outline" onclick="bookmarkCurrentBook()" title="Save Bookmark">🔖 Bookmark</button>
+            </div>
+          </div>
+
+          <!-- Chapter Navigation Bar -->
+          <div class="chapter-nav" id="chapter-nav-bar">
+            <button class="btn-sm btn-outline" onclick="prevChapter()">← Previous Chapter</button>
+            <span class="chapter-badge" id="chapter-indicator">Chapter 1 of 3</span>
+            <button class="btn-sm btn-gold" onclick="nextChapter()">Next Chapter →</button>
+          </div>
+
+          <!-- Reader Body -->
+          <div class="reader-page" id="reader-content"></div>
+
+          <!-- Personal Study Notes -->
+          <div class="notes-area">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:0.85rem; color:var(--cyan);">📝 Personal Study Notes (Saved in Browser)</strong>
+              <button class="btn-sm btn-gold" onclick="saveStudyNote()">Save Note</button>
+            </div>
+            <textarea id="note-input" placeholder="Write your study takeaways, Surah reflections, or circuit notes here..."></textarea>
+            <div class="saved-notes-list" id="saved-notes-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL 1: LIVE QUIZ & GOLD CERTIFICATE -->
+<div class="modal-backdrop" id="quiz-modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="font-size:1.2rem; color:var(--gold);">🏆 Live Assessment & Gold Certificate</h2>
+      <button class="btn-outline" onclick="closeModal('quiz-modal')">✕</button>
+    </div>
+    <div id="quiz-stage">
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Complete this 4-question assessment to generate your official Gold Transcript.</p>
+      <div id="quiz-questions-container"></div>
+      <button class="btn-primary btn-gold" style="width:100%; justify-content:center; margin-top:12px;" onclick="submitQuiz()">Submit & Generate Gold Certificate</button>
+    </div>
+    <div id="certificate-stage" style="display:none;">
+      <div class="cert-preview">
+        <p style="font-size:0.75rem; color:var(--cyan); letter-spacing:2px;">KANZ-UL-ULOOM V6.0 SANCTUARY</p>
+        <h3 style="color:var(--gold); margin-top:4px;">GOLD TRANSCRIPT OF EXCELLENCE</h3>
+        <p style="font-size:0.85rem; margin:10px 0;">This certifies that</p>
+        <input type="text" id="cert-student-name" value="Talib-ul-Ilm" style="background:transparent; border:none; border-bottom:1px solid var(--gold); color:#fff; font-size:1.25rem; font-weight:800; text-align:center; width:80%; margin-bottom:10px;" />
+        <p style="font-size:0.82rem; color:var(--text-muted);">has passed the Knowledge & Engineering Assessment with Score: <strong id="cert-score" style="color:var(--gold);">100%</strong></p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-primary btn-gold" style="flex:1; justify-content:center;" onclick="downloadCertificate()">⬇️ Download Certificate</button>
+        <button class="btn-outline" onclick="renderQuiz()">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: SPACED FLASHCARDS -->
+<div class="modal-backdrop" id="flashcards-modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:1.2rem; color:var(--cyan);">🗂️ Spaced-Repetition Flashcards</h2>
+      <button class="btn-outline" onclick="closeModal('flashcards-modal')">✕</button>
+    </div>
+    <div class="flashcard-box" id="flashcard-display" onclick="flipFlashcard()"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <button class="btn-outline" onclick="prevFlashcard()">← Previous</button>
+      <span style="font-size:0.82rem; color:var(--text-muted);" id="flashcard-index">1 / 8</span>
+      <button class="btn-primary btn-cyan" onclick="nextFlashcard()">Next Card →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Helper to format copyable code blocks cleanly */
+  function makeCodeBlock(lang, codeText) {
+    const escaped = codeText.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return `<div class="code-wrapper">
+      <div class="code-header">
+        <span>${lang}</span>
+        <button class="btn-sm btn-cyan" onclick="copyCodeBlock(this)">Copy Code</button>
+      </div>
+      <div class="code-body">${escaped}</div>
+    </div>`;
+  }
+
+  function copyCodeBlock(btn) {
+    const codeText = btn.parentElement.nextElementSibling.innerText;
+    navigator.clipboard.writeText(codeText);
+    const old = btn.textContent;
+    btn.textContent = "Copied ✓";
+    setTimeout(() => btn.textContent = old, 1600);
+  }
+
+  /* =========================================================
+     FULL MULTI-CHAPTER LIBRARY DATA (SACRED, KIDS, TECH)
+     ========================================================= */
+  const libraryData = {
+    sacred: {
+      heading: "🕌 Kanz-ul-Uloom — Sacred Sciences Library",
+      studioButtons: [
+        { label: "🔊 Real MP3 Quran Studio", action: "loadQuranStudio()" },
+        { label: "📜 Hadith Topic Explorer", action: "loadHadithStudio()" },
+        { label: "🧭 Qibla & Barakah Times", action: "loadQiblaStudio()" }
+      ],
+      books: [
+        {
+          id: "tafsir-ibn-kathir",
+          title: "Tafsir Ibn Kathir",
+          author: "Imam Hafiz Ibn Kathir",
+          tag: "Tafsir • 3 Chapters",
+          cover: "cover-gold",
+          chapters: [
+            {
+              title: "Chapter 1: Surah Al-Fatihah (The Opening)",
+              html: `<div class="audio-bar">
+                <span>🔊 <strong>Audio Tilawat:</strong> Surah Al-Fatihah (Mishary Alafasy)</span>
+                <audio controls preload="none" src="https://everyayah.com/data/Alafasy_128kbps/001001.mp3"></audio>
+              </div>
+              <span class="arabic-verse">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾</span>
+              <strong>Commentary Overview:</strong><br>
+              Surah Al-Fatihah is known as <em>Umm al-Kitab</em> (Mother of the Book). It establishes pure Tawheed, acknowledges Allah as Lord of all worlds, affirms His boundless mercy (Ar-Rahman, Ar-Raheem), and reminds every believer of accountability on the Day of Judgment.`
+            },
+            {
+              title: "Chapter 2: Ayat-ul-Kursi (Surah Al-Baqarah 2:255)",
+              html: `<div class="audio-bar">
+                <span>🔊 <strong>Audio Tilawat:</strong> Ayat-ul-Kursi (Mishary Alafasy)</span>
+                <audio controls preload="none" src="https://everyayah.com/data/Alafasy_128kbps/002255.mp3"></audio>
+              </div>
+              <span class="arabic-verse">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ</span>
+              <strong>Commentary Overview:</strong><br>
+              Described in Sahih Muslim as the greatest verse in the Book of Allah. It declares Allah's absolute self-subsistence, perfect knowledge encompassing all creation, and supreme sovereignty over the heavens and earth.`
+            },
+            {
+              title: "Chapter 3: Surah Al-Ikhlas (Pure Monotheism)",
+              html: `<div class="audio-bar">
+                <span>🔊 <strong>Audio Tilawat:</strong> Surah Al-Ikhlas (Mishary Alafasy)</span>
+                <audio controls preload="none" src="https://everyayah.com/data/Alafasy_128kbps/112001.mp3"></audio>
+              </div>
+              <span class="arabic-verse">قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾</span>
+              <strong>Commentary Overview:</strong><br>
+              Equal in reward to one-third of the Quran, Surah Al-Ikhlas defines the oneness and uniqueness of Allah (Al-Ahad) and His absolute independence (As-Samad).`
+            }
+          ]
+        },
+        {
+          id: "maariful-quran",
+          title: "Maariful Quran",
+          author: "Mufti Muhammad Shafi",
+          tag: "Urdu/Eng Tafsir • 3 Chapters",
+          cover: "cover-gold",
+          chapters: [
+            {
+              title: "Chapter 1: Surah Al-Asr (The Declining Day)",
+              html: `<div class="audio-bar">
+                <span>🔊 <strong>Audio Tilawat:</strong> Surah Al-Asr</span>
+                <audio controls preload="none" src="https://everyayah.com/data/Alafasy_128kbps/103001.mp3"></audio>
+              </div>
+              <span class="arabic-verse">وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾</span>
+              <strong>Core Lesson:</strong><br>
+              Imam Shafi'i remarked that if people reflected deeply on this brief Surah alone, it would suffice for their guidance. Success requires four pillars: Iman, righteous action, mutual advice in truth, and steadfast patience.`
+            },
+            {
+              title: "Chapter 2: Surah Al-Kawthar (Abundance)",
+              html: `<span class="arabic-verse">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴿٢﴾</span>
+              <strong>Core Lesson:</strong><br>
+              Allah consoles His Messenger ﷺ with boundless spiritual and eternal abundance, instructing gratitude through sincere prayer and sacrifice.`
+            },
+            {
+              title: "Chapter 3: Ethics of Seeking Sacred Knowledge",
+              html: `<strong>Adab of the Student:</strong><br>
+              In Maariful Quran, seeking knowledge is tied directly to humility, sincerity of intention, and acting upon what one learns.`
+            }
+          ]
+        },
+        {
+          id: "sahih-bukhari",
+          title: "Sahih Al-Bukhari",
+          author: "Imam Muhammad al-Bukhari",
+          tag: "Hadith • 3 Chapters",
+          cover: "cover-gold",
+          chapters: [
+            {
+              title: "Chapter 1: Book of Revelation & Intentions",
+              html: `<span class="arabic-verse">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى</span>
+              <strong>Hadith #1:</strong> Narrated 'Umar bin Al-Khattab (RA): The Prophet ﷺ taught that every deed is evaluated by its underlying intention.`
+            },
+            {
+              title: "Chapter 2: Book of Faith (Iman)",
+              html: `<span class="arabic-verse">الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ</span>
+              <strong>Hadith #10:</strong> "A true Muslim is one from whose tongue and hand other Muslims are safe."`
+            },
+            {
+              title: "Chapter 3: Book of Knowledge (Al-Ilm)",
+              html: `<span class="arabic-verse">مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ</span>
+              <strong>Hadith #71:</strong> "When Allah wishes good for a person, He grants them deep understanding of the religion."`
+            }
+          ]
+        },
+        {
+          id: "sahih-muslim",
+          title: "Sahih Muslim",
+          author: "Imam Muslim ibn al-Hajjaj",
+          tag: "Hadith • 3 Chapters",
+          cover: "cover-gold",
+          chapters: [
+            {
+              title: "Chapter 1: Virtue of Treading the Path of Knowledge",
+              html: `<span class="arabic-verse">مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ</span>
+              <strong>Sahih Muslim 2699:</strong> Whoever travels a path seeking beneficial knowledge, Allah makes easy for them a path to Paradise.`
+            },
+            {
+              title: "Chapter 2: Cleanliness is Half of Faith",
+              html: `<span class="arabic-verse">الطُّهُورُ شَطْرُ الْإِيمَانِ</span>
+              <strong>Sahih Muslim 223:</strong> Physical purity and spiritual clarity form the foundation of a believer's daily routine.`
+            },
+            {
+              title: "Chapter 3: Continuous Charity (Sadaqah Jariyah)",
+              html: `<strong>Sahih Muslim 1631:</strong> Three deeds continue benefiting a person even after passing: ongoing charity, beneficial knowledge shared with others, and a righteous child who prays for them.`
+            }
+          ]
+        },
+        {
+          id: "riyadh-us-saliheen",
+          title: "Riyadh-us-Saliheen",
+          author: "Imam An-Nawawi",
+          tag: "Akhlaq • 3 Chapters",
+          cover: "cover-gold",
+          chapters: [
+            { title: "Chapter 1: Sincerity (Ikhlas)", html: "Sincerity means purifying every action from showing off and seeking only the pleasure of Allah." },
+            { title: "Chapter 2: Patience & Perseverance (Sabr)", html: "True patience is shown at the very first moment of hardship, paired with trust in Allah's wisdom." },
+            { title: "Chapter 3: Truthfulness (Sidq)", html: "Truthfulness leads to righteousness, and righteousness leads to Paradise." }
+          ]
+        },
+        {
+          id: "raheeq-al-makhtum",
+          title: "Ar-Raheeq Al-Makhtum",
+          author: "Safiur Rahman Mubarakpuri",
+          tag: "Seerat • 3 Chapters",
+          cover: "cover-gold",
+          chapters: [
+            { title: "Chapter 1: Life in Makkah & First Revelation", html: "Before prophethood, Muhammad ﷺ was universally known in Makkah as As-Sadiq (The Truthful) and Al-Amin (The Trustworthy)." },
+            { title: "Chapter 2: The Hijrah to Madinah", html: "A masterclass in strategic planning, reliance on Allah, and brotherhood between the Ansar and Muhajirun." },
+            { title: "Chapter 3: The Charter of Madinah & Mercy", html: "Establishing justice, peaceful coexistence, and universal compassion across society." }
+          ]
+        },
+        {
+          id: "fiqh-al-islami",
+          title: "Al-Fiqh Al-Islami",
+          author: "Dr. Wahbah Al-Zuhayli",
+          tag: "Fiqh • 3 Chapters",
+          cover: "cover-gold",
+          chapters: [
+            { title: "Chapter 1: Rules of Taharah & Wudu", html: "Fard, Sunnah, and Mustahab acts of Wudu and spiritual mindfulness during ablution." },
+            { title: "Chapter 2: Pillars & Khushu of Salah", html: "Understanding the inner concentration (Khushu) and outer pillars of the five daily prayers." },
+            { title: "Chapter 3: Zakah & Ethical Trade", html: "Principles of fairness, transparency, and social welfare in Islamic economics." }
+          ]
+        },
+        {
+          id: "bahishti-zewar",
+          title: "Bahishti Zewar",
+          author: "Maulana Ashraf Ali Thanwi",
+          tag: "Daily Guide • 3 Chapters",
+          cover: "cover-gold",
+          chapters: [
+            { title: "Chapter 1: Foundations of Belief", html: "Clear summary of Islamic creed and gratitude for daily blessings." },
+            { title: "Chapter 2: Family & Social Etiquette", html: "Respecting parents, kindness to neighbors, and fulfilling trusts." },
+            { title: "Chapter 3: Time Management & Worship", html: "Structuring the day around Salah, honest work, and continuous learning." }
+          ]
+        }
+      ]
+    },
+    kids: {
+      heading: "🌟 Gulistan-e-Atfal — Kids Global Academy",
+      studioButtons: [
+        { label: "🔤 Clickable Audio Qaida", action: "loadKidsQaida()" },
+        { label: "🤲 40 Masnoon Duas", action: "loadKidsDuas()" },
+        { label: "🎮 Kids Mini Quiz (+Stars)", action: "loadKidsMiniQuiz()" }
+      ],
+      books: [
+        {
+          id: "qasas-un-nabiyeen",
+          title: "Qasas-un-Nabiyeen",
+          author: "Abul Hasan Ali Nadwi",
+          tag: "Stories • 3 Chapters",
+          cover: "cover-cyan",
+          chapters: [
+            { title: "Story 1: Prophet Ibrahim (AS) & The Stars", html: "Young Ibrahim (AS) looked at the bright star, the glowing moon, and the rising sun—teaching his people that only the Everlasting Creator deserves worship." },
+            { title: "Story 2: Prophet Nuh (AS) & The Great Ark", html: "With patience for 950 years, Prophet Nuh (AS) built the Ark by Allah's command and saved the believers." },
+            { title: "Story 3: Prophet Yusuf (AS) & Forgiveness", html: "From a deep well to becoming the trusted minister of Egypt, Prophet Yusuf (AS) forgave his brothers with noble character." }
+          ]
+        },
+        {
+          id: "sahaba-stories",
+          title: "Sahaba Kiraam ke Qissay",
+          author: "Kids Heritage Series",
+          tag: "Heroes • 3 Chapters",
+          cover: "cover-cyan",
+          chapters: [
+            { title: "Chapter 1: Young Abdullah ibn Abbas (RA)", html: "Known as the Scholar of the Ummah because of his curiosity, respect for teachers, and love for asking thoughtful questions." },
+            { title: "Chapter 2: Honesty of Young Companions", html: "How truthfulness and keeping promises made young companions trusted leaders." },
+            { title: "Chapter 3: Kindness to Animals", html: "Lessons from the Sunnah on feeding birds, caring for pets, and protecting nature." }
+          ]
+        },
+        {
+          id: "kids-science-encyclopedia",
+          title: "Kids Science Encyclopedia",
+          author: "Global STEM Kids",
+          tag: "STEM • 3 Chapters",
+          cover: "cover-cyan",
+          chapters: [
+            { title: "Chapter 1: Why is the Sky Blue?", html: "Sunlight has 7 rainbow colors! Blue light waves scatter most in Earth's atmosphere, giving us a bright blue sky." },
+            { title: "Chapter 2: How Plants Make Food", html: "Through photosynthesis, green leaves use sunlight, water, and carbon dioxide to produce oxygen and energy." },
+            { title: "Chapter 3: Planets of Our Solar System", html: "Journey from Mercury to Neptune and discover how gravity keeps planets orbiting the Sun." }
+          ]
+        },
+        {
+          id: "moral-fables",
+          title: "Moral Stories & Fables",
+          author: "Gulistan Editorial",
+          tag: "Akhlaq • 3 Chapters",
+          cover: "cover-cyan",
+          chapters: [
+            { title: "Story 1: The Thirsty Sparrow", html: "A boy shares his water flask with a thirsty bird on a hot afternoon and learns the joy of compassion." },
+            { title: "Story 2: The Lost Gold Coin", html: "Returning a lost purse to an elderly traveler earns lifelong trust and respect." },
+            { title: "Story 3: Teamwork of the Ants", html: "How tiny ants cooperate to build cities and store food for winter." }
+          ]
+        },
+        {
+          id: "40-duas-book",
+          title: "40 Masnoon Duas",
+          author: "Kids Academy Press",
+          tag: "Duas • 3 Chapters",
+          cover: "cover-cyan",
+          chapters: [
+            { title: "Part 1: Dua Before Studying", html: `<span class="arabic-verse">رَبِّ زِدْنِي عِلْمًا</span>"Rabbi Zidni Ilma" — O my Lord, increase me in knowledge!` },
+            { title: "Part 2: Dua Before & After Meals", html: `<span class="arabic-verse">بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ</span>Begin every meal with Bismillah and end with Alhamdulillah.` },
+            { title: "Part 3: Dua for Parents", html: `<span class="arabic-verse">رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</span>"My Lord, have mercy upon them as they brought me up when I was small."` }
+          ]
+        },
+        {
+          id: "space-ocean-atlas",
+          title: "Space & Ocean Wonders",
+          author: "Junior Explorers",
+          tag: "Discovery • 3 Chapters",
+          cover: "cover-cyan",
+          chapters: [
+            { title: "Chapter 1: Coral Reefs — Rainforests of the Sea", html: "Coral reefs support 25% of all marine life in vibrant underwater ecosystems." },
+            { title: "Chapter 2: Stars & Constellations", html: "How sailors used the North Star (Polaris) to navigate across oceans at night." },
+            { title: "Chapter 3: How Rockets Reach Orbit", html: "Understanding Newton's Third Law: action and reaction thrusting spacecraft into space." }
+          ]
+        }
+      ]
+    },
+    tech: {
+      heading: "🤖 Afaq-ut-Taqniyah — Robotics, AI & Coding Lab",
+      studioButtons: [
+        { label: "⚡ ESP32 Circuit & Code Lab", action: "loadEsp32Lab()" },
+        { label: "🐍 Python & AI Sandbox", action: "loadPythonLab()" },
+        { label: "🔌 Hardware Wiring Pinouts", action: "loadWiringViewer()" }
+      ],
+      books: [
+        {
+          id: "ai-modern-approach",
+          title: "Artificial Intelligence & LLMs",
+          author: "Afaq AI Research",
+          tag: "AI • 3 Chapters + 3 Codes",
+          cover: "cover-emerald",
+          chapters: [
+            {
+              title: "Chapter 1: Structured Prompt Engineering & API Call",
+              html: `<strong>Role + Context + Constraints + Output Format:</strong><br>
+              Production AI systems combine system instructions with structured JSON outputs.` +
+              makeCodeBlock("python", `# Structured LLM Prompting with OpenAI / REST API
+import requests
+
+prompt_payload = {
+    "role": "Islamic & STEM Tutor",
+    "task": "Summarize Surah Al-Asr in 3 bullet points",
+    "format": "Markdown"
+}
+print("System Prompt Ready:", prompt_payload)`)
+            },
+            {
+              title: "Chapter 2: Retrieval-Augmented Generation (RAG)",
+              html: `<strong>Connecting LLMs to Your Own Books Library:</strong><br>
+              RAG splits books into chunks, converts them into vector embeddings, and retrieves exact passages before answering.` +
+              makeCodeBlock("python", `# Simple Cosine Similarity RAG Retriever
+import math
+
+def cosine_sim(a, b):
+    dot = sum(x*y for x, y in zip(a, b))
+    norm = math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(y*y for y in b))
+    return round(dot / norm, 4)
+
+doc_vec = [0.82, 0.15, 0.64]
+query_vec = [0.80, 0.18, 0.61]
+print("Relevance Score:", cosine_sim(doc_vec, query_vec))`)
+            },
+            {
+              title: "Chapter 3: Edge AI & TinyML on Microcontrollers",
+              html: `<strong>Running Keyword Spotting & Vision on ESP32-S3:</strong><br>
+              Quantized INT8 neural networks allow offline voice commands without cloud latency.` +
+              makeCodeBlock("cpp", `// Edge AI Inference Threshold Check (ESP32-S3)
+float confidence_score = 0.94;
+if (confidence_score > 0.85) {
+  Serial.println("Wake Word Detected: Kanz-ul-Uloom Assistant!");
+}`)
+            }
+          ]
+        },
+        {
+          id: "esp32-arduino-guide",
+          title: "ESP32 & IoT Mastery",
+          author: "Afaq Embedded Lab",
+          tag: "IoT • 3 Chapters + 3 Codes",
+          cover: "cover-emerald",
+          chapters: [
+            {
+              title: "Chapter 1: ESP32 Dual-Core Blink & PWM Dimming",
+              html: `<strong>GPIO Output & Smooth LED Breathing:</strong>` +
+              makeCodeBlock("cpp", `// ESP32 PWM LED Fade
+const int ledPin = 2;
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(115200);
+}
+void loop() {
+  for(int duty = 0; duty <= 255; duty += 5) {
+    analogWrite(ledPin, duty);
+    delay(20);
+  }
+}`)
+            },
+            {
+              title: "Chapter 2: ESP32 Wi-Fi Web Server",
+              html: `<strong>Control Relays & Lights from Your Phone Browser:</strong>` +
+              makeCodeBlock("cpp", `#include <WiFi.h>
+WiFiServer server(80);
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin("Your_SSID", "Your_Password");
+  while (WiFi.status() != WL_CONNECTED) { delay(500); }
+  server.begin();
+  Serial.println(WiFi.localIP());
+}`)
+            },
+            {
+              title: "Chapter 3: Ultrasonic Obstacle Avoidance",
+              html: `<strong>HC-SR04 Distance Measurement in Centimeters:</strong>` +
+              makeCodeBlock("cpp", `#define TRIG_PIN 5
+#define ECHO_PIN 18
+
+long getDistanceCM() {
+  digitalWrite(TRIG_PIN, LOW); delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  long duration = pulseIn(ECHO_PIN, HIGH);
+  return duration * 0.034 / 2;
+}`)
+            }
+          ]
+        },
+        {
+          id: "python-crash-course",
+          title: "Python Crash Course",
+          author: "Afaq Software Press",
+          tag: "Python • 3 Chapters + 3 Codes",
+          cover: "cover-emerald",
+          chapters: [
+            {
+              title: "Chapter 1: Lists, Dictionaries & Comprehensions",
+              html: `<strong>Clean Python Data Structures:</strong>` +
+              makeCodeBlock("python", `library = [
+    {"title": "Tafsir Ibn Kathir", "pages": 1200},
+    {"title": "ESP32 Mastery", "pages": 340}
+]
+titles = [b["title"] for b in library if b["pages"] > 300]
+print("Featured Volumes:", titles)`)
+            },
+            {
+              title: "Chapter 2: File Automation & JSON Storage",
+              html: `<strong>Saving Study Progress Automatically:</strong>` +
+              makeCodeBlock("python", `import json
+
+progress = {"student": "Talib-ul-Ilm", "completed": 14}
+with open("study_log.json", "w") as f:
+    json.dump(progress, f, indent=2)
+print("Saved study_log.json successfully!")`)
+            },
+            {
+              title: "Chapter 3: Fetching Live Quran API Data",
+              html: `<strong>Async / REST API Integration in Python:</strong>` +
+              makeCodeBlock("python", `import urllib.request, json
+
+url = "https://api.alquran.cloud/v1/ayah/1:1/en.asad"
+data = json.loads(urllib.request.urlopen(url).read())
+print("Ayah:", data["data"]["text"])`)
+            }
+          ]
+        },
+        {
+          id: "practical-electronics",
+          title: "Practical Electronics",
+          author: "Afaq Hardware Lab",
+          tag: "Circuits • 3 Chapters",
+          cover: "cover-emerald",
+          chapters: [
+            {
+              title: "Chapter 1: Ohm's Law & LED Resistor Calculator",
+              html: `<strong>Formula: R = (V_source - V_led) / I_led</strong><br>For a 3.3V ESP32 pin driving a 2V red LED at 10mA, use a 130Ω to 220Ω resistor.` +
+              makeCodeBlock("python", `def calc_resistor(v_supply, v_led, current_ma):
+    r = (v_supply - v_led) / (current_ma / 1000.0)
+    return f"Use {round(r)} Ohm resistor"
+
+print(calc_resistor(3.3, 2.0, 10))`)
+            },
+            { title: "Chapter 2: I2C & SPI Communication Buses", html: "I2C uses just 2 wires (SDA & SCL) to connect OLED screens, gyroscopes (MPU6050), and sensors." },
+            { title: "Chapter 3: L298N Dual H-Bridge Motor Driver", html: "Control speed (PWM) and forward/reverse direction of two DC gear motors for autonomous rovers." }
+          ]
+        },
+        {
+          id: "smart-home-iot",
+          title: "Smart Home IoT Blueprints",
+          author: "Afaq Automation",
+          tag: "IoT • 2 Chapters",
+          cover: "cover-emerald",
+          chapters: [
+            {
+              title: "Chapter 1: MQTT Telemetry Publisher",
+              html: `<strong>Lightweight IoT Messaging Protocol:</strong>` +
+              makeCodeBlock("python", `# MQTT Sensor Payload Format
+import json, time
+telemetry = {"device": "ESP32_Lab_01", "temp_c": 26.4, "ts": int(time.time())}
+print(json.dumps(telemetry))`)
+            },
+            { title: "Chapter 2: Automated Masjid & Study Lighting", html: "Schedule energy-saving relay triggers synced with daily prayer timings." }
+          ]
+        },
+        {
+          id: "robotics-kinematics",
+          title: "Autonomous Robotics & PID",
+          author: "Robotics Institute",
+          tag: "Robotics • 2 Chapters",
+          cover: "cover-emerald",
+          chapters: [
+            {
+              title: "Chapter 1: PID Line-Following Controller",
+              html: `<strong>Proportional-Integral-Derivative Loop:</strong>` +
+              makeCodeBlock("cpp", `float Kp = 1.4, Ki = 0.02, Kd = 0.6;
+float lastError = 0, integral = 0;
+
+float computePID(float error) {
+  integral += error;
+  float derivative = error - lastError;
+  lastError = error;
+  return (Kp * error) + (Ki * integral) + (Kd * derivative);
+}`)
+            },
+            { title: "Chapter 2: Servo Arm Inverse Kinematics", html: "Calculate shoulder and elbow joint angles to position a 3-DOF robotic gripper accurately." }
+          ]
+        }
+      ]
+    }
+  };
+
+  const flashcardsData = [
+    { q: "What does 'Rabbi Zidni Ilma' mean?", a: "O my Lord, increase me in knowledge! (Surah Taha 20:114)" },
+    { q: "What is the greatest verse in the Quran according to Sahih Muslim?", a: "Ayat-ul-Kursi (Surah Al-Baqarah 2:255)" },
+    { q: "What does RAG stand for in modern AI systems?", a: "Retrieval-Augmented Generation — grounding LLMs with external knowledge bases." },
+    { q: "Which pins does the I2C bus use?", a: "SDA (Serial Data) and SCL (Serial Clock)" },
+    { q: "What is the formula for Ohm's Law?", a: "V = I × R (Voltage = Current × Resistance)" },
+    { q: "What does PID stand for in robotics control?", a: "Proportional, Integral, Derivative" },
+    { q: "What is Hadith #1 of Sahih Al-Bukhari about?", a: "Actions are judged by intentions (Innamal A'malu bin-Niyyat)." },
+    { q: "Which wireless protocols are built into the ESP32?", a: "Wi-Fi (802.11 b/g/n) and Bluetooth / BLE" }
+  ];
+
+  const quizQuestions = [
+    {
+      q: "1. Which Surah is equal in reward to one-third of the Quran?",
+      options: ["Surah Al-Ikhlas", "Surah Al-Fil", "Surah Al-Masad"],
+      correct: 0
+    },
+    {
+      q: "2. In AI engineering, what technique retrieves real book passages before generating an answer?",
+      options: ["RAG (Retrieval-Augmented Generation)", "CSS Flexbox", "PWM Dimming"],
+      correct: 0
+    },
+    {
+      q: "3. Which two wires are required for I2C sensor communication on an ESP32?",
+      options: ["TX and RX", "SDA and SCL", "VCC and RST"],
+      correct: 1
+    },
+    {
+      q: "4. Which book in Gulistan-e-Atfal tells the stories of the Prophets for children?",
+      options: ["Qasas-un-Nabiyeen", "Python Crash Course", "Al-Fiqh Al-Islami"],
+      correct: 0
+    }
+  ];
+
+  /* =========================================================
+     STATE & NAVIGATION
+     ========================================================= */
+  let currentLang = "en";
+  let currentFolder = "sacred";
+  let currentBookId = "tafsir-ibn-kathir";
+  let currentChapterIdx = 0;
+  let flashcardIdx = 0;
+  let showingAnswer = false;
+  let timerSeconds = 25 * 60;
+  let timerInterval = null;
+
+  function showHome() {
+    window.speechSynthesis.cancel();
+    document.getElementById("home-view").classList.add("active");
+    document.getElementById("portal-view").classList.remove("active");
+    setActiveDock("nav-home");
+  }
+
+  function openPortal(folder, subAction = null) {
+    document.getElementById("home-view").classList.remove("active");
+    document.getElementById("portal-view").classList.add("active");
+    switchFolder(folder);
+    if (subAction === "quran-studio") loadQuranStudio();
+    if (subAction === "bookmarks") renderSavedNotes();
+  }
+
+  function setActiveDock(id) {
+    document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
+    const el = document.getElementById(id);
+    if (el) el.classList.add("active");
+  }
+
+  function switchFolder(folder) {
+    currentFolder = folder;
+    setActiveDock("nav-" + folder);
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    document.getElementById("tab-" + folder).classList.add("active");
+
+    const data = libraryData[folder];
+    document.getElementById("shelf-heading").textContent = data.heading;
+    document.getElementById("book-counter").textContent = `${data.books.length} Multi-Chapter Volumes`;
+
+    document.getElementById("studio-controls").innerHTML = data.studioButtons.map(b =>
+      `<button class="btn-outline" onclick="${b.action}">${b.label}</button>`
+    ).join("");
+
+    renderBooksGrid();
+    if (data.books.length > 0) {
+      readBook(folder, data.books[0].id, 0);
+    }
+  }
+
+  function renderBooksGrid() {
+    const data = libraryData[currentFolder];
+    const grid = document.getElementById("books-grid");
+    grid.innerHTML = data.books.map(book => `
+      <div class="book-card ${book.id === currentBookId ? 'selected-book' : ''}" id="card-${book.id}">
+        <div>
+          <div class="book-cover ${book.cover}">
+            <span class="book-tag">${book.tag}</span>
+            <div class="book-title">${book.title}</div>
+          </div>
+          <div class="book-author">${book.author}</div>
+        </div>
+        <div class="book-actions">
+          <button class="btn-sm btn-gold" onclick="readBook('${currentFolder}', '${book.id}', 0)">Read Book</button>
+          <button class="btn-sm btn-outline" onclick="focusNotes('${book.title}')">Notes</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function readBook(folder, bookId, chapterIdx = 0) {
+    window.speechSynthesis.cancel();
+    const book = libraryData[folder].books.find(b => b.id === bookId);
+    if (!book) return;
+
+    currentBookId = bookId;
+    currentChapterIdx = chapterIdx;
+    renderBooksGrid();
+
+    const ch = book.chapters[chapterIdx];
+    document.getElementById("chapter-nav-bar").style.display = "flex";
+    document.getElementById("reader-book-title").textContent = `📖 ${book.title}`;
+    document.getElementById("chapter-indicator").textContent = `Chapter ${chapterIdx + 1} of ${book.chapters.length}: ${ch.title}`;
+    document.getElementById("reader-content").innerHTML = `<h3 style="color:var(--cyan); margin-bottom:10px; font-size:1.05rem;">${ch.title}</h3>${ch.html}`;
+    renderSavedNotes();
+  }
+
+  function nextChapter() {
+    const book = libraryData[currentFolder].books.find(b => b.id === currentBookId);
+    if (!book) return;
+    const nextIdx = (currentChapterIdx + 1) % book.chapters.length;
+    readBook(currentFolder, currentBookId, nextIdx);
+  }
+
+  function prevChapter() {
+    const book = libraryData[currentFolder].books.find(b => b.id === currentBookId);
+    if (!book) return;
+    const prevIdx = (currentChapterIdx - 1 + book.chapters.length) % book.chapters.length;
+    readBook(currentFolder, currentBookId, prevIdx);
+  }
+
+  /* =========================================================
+     REAL WORKING STUDIOS (MP3 QURAN, QAIDA AUDIO, LABS)
+     ========================================================= */
+  function loadQuranStudio() {
+    document.getElementById("chapter-nav-bar").style.display = "none";
+    document.getElementById("reader-book-title").textContent = "🔊 Real MP3 Quran Tilawat Studio";
+    document.getElementById("reader-content").innerHTML = `
+      <p style="margin-bottom:10px; color:var(--text-muted);">Press play on any Surah below to stream high-definition Tilawat by Sheikh Mishary Rashid Alafasy:</p>
+      <div class="audio-bar">
+        <span><strong>1. Surah Al-Fatihah (Ayah 1)</strong></span>
+        <audio controls preload="none" src="https://everyayah.com/data/Alafasy_128kbps/001001.mp3"></audio>
+      </div>
+      <div class="audio-bar">
+        <span><strong>2. Ayat-ul-Kursi (2:255)</strong></span>
+        <audio controls preload="none" src="https://everyayah.com/data/Alafasy_128kbps/002255.mp3"></audio>
+      </div>
+      <div class="audio-bar">
+        <span><strong>3. Surah Al-Mulk (67:1)</strong></span>
+        <audio controls preload="none" src="https://everyayah.com/data/Alafasy_128kbps/067001.mp3"></audio>
+      </div>
+      <div class="audio-bar">
+        <span><strong>4. Surah Al-Ikhlas (112:1)</strong></span>
+        <audio controls preload="none" src="https://everyayah.com/data/Alafasy_128kbps/112001.mp3"></audio>
+      </div>
+    `;
+  }
+
+  function loadHadithStudio() {
+    readBook("sacred", "sahih-bukhari", 0);
+  }
+
+  function loadQiblaStudio() {
+    document.getElementById("chapter-nav-bar").style.display = "none";
+    document.getElementById("reader-book-title").textContent = "🧭 Qibla Bearing & Peak Study Barakah";
+    document.getElementById("reader-content").innerHTML = `
+      <strong>Qibla Direction (Pakistan / South Asia):</strong> ~260° West-Northwest towards Makkah Al-Mukarramah.<br><br>
+      <strong>Recommended Daily Study Schedule:</strong>
+      <ul style="margin-left:18px; margin-top:6px;">
+        <li><strong>Fajr to Ishraq:</strong> Best barakah window for Quran memorization & Tafsir.</li>
+        <li><strong>Asr to Maghrib:</strong> Ideal for flashcards, quizzes & Robotics/Python coding.</li>
+      </ul>
+    `;
+  }
+
+  function playLetterSound(letterName, makhraj) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(`${letterName}. Pronunciation point: ${makhraj}`);
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function loadKidsQaida() {
+    document.getElementById("chapter-nav-bar").style.display = "none";
+    document.getElementById("reader-book-title").textContent = "🔤 Interactive Audio Noorani Qaida (Click Any Letter)";
+    const letters = [
+      { ar: "ا", en: "Alif", m: "Empty space of the mouth" },
+      { ar: "ب", en: "Baa", m: "Closing both lips together" },
+      { ar: "ت", en: "Taa", m: "Tip of tongue against upper front teeth" },
+      { ar: "ث", en: "Thaa", m: "Soft tip of tongue at edge of upper teeth" },
+      { ar: "ج", en: "Jeem", m: "Middle of tongue against upper palate" },
+      { ar: "ح", en: "Haa", m: "Middle of the throat" },
+      { ar: "خ", en: "Khaa", m: "Top of the throat" },
+      { ar: "د", en: "Daal", m: "Tip of tongue against roots of upper incisors" }
+    ];
+    document.getElementById("reader-content").innerHTML = `
+      <p style="font-size:0.85rem; color:var(--cyan); margin-bottom:8px;">Click any Arabic letter card to hear its pronunciation and Makhraj:</p>
+      <div class="qaida-grid">
+        ${letters.map(l => `
+          <div class="qaida-tile" onclick="playLetterSound('${l.en}', '${l.m}')">
+            <span class="harf">${l.ar}</span>
+            <strong>${l.en}</strong>
+            <small style="display:block; font-size:0.7rem; color:var(--text-muted);">${l.m}</small>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function loadKidsDuas() {
+    readBook("kids", "40-duas-book", 0);
+  }
+
+  function loadKidsMiniQuiz() {
+    document.getElementById("chapter-nav-bar").style.display = "none";
+    document.getElementById("reader-book-title").textContent = "🎮 Kids Star Challenge Quiz";
+    document.getElementById("reader-content").innerHTML = `
+      <strong>Question: Which Dua do we recite before studying to ask Allah for more knowledge?</strong><br><br>
+      <button class="btn-primary btn-cyan" style="margin:4px;" onclick="alert('MashaAllah! ⭐ +5 Stars Earned! Rabbi Zidni Ilma!')">A) Rabbi Zidni Ilma</button>
+      <button class="btn-outline" style="margin:4px;" onclick="alert('Try again! Hint: Look at 40 Masnoon Duas Chapter 1.')">B) Alhamdulillah</button>
+    `;
+  }
+
+  function loadEsp32Lab() { readBook("tech", "esp32-arduino-guide", 0); }
+  function loadPythonLab() { readBook("tech", "ai-modern-approach", 0); }
+
+  function loadWiringViewer() {
+    document.getElementById("chapter-nav-bar").style.display = "none";
+    document.getElementById("reader-book-title").textContent = "🔌 Hardware Circuit Pinout Diagrams";
+    document.getElementById("reader-content").innerHTML =
+      `<strong>1. ESP32 + HC-SR04 Ultrasonic Sensor:</strong>` +
+      makeCodeBlock("WIRING", `HC-SR04 VCC  ---> ESP32 5V (VIN)\nHC-SR04 GND  ---> ESP32 GND\nHC-SR04 TRIG ---> ESP32 GPIO 5\nHC-SR04 ECHO ---> ESP32 GPIO 18 (1k/2k divider)`) +
+      `<strong>2. ESP32 + OLED SSD1306 (I2C Display):</strong>` +
+      makeCodeBlock("WIRING", `OLED VCC ---> ESP32 3.3V\nOLED GND ---> ESP32 GND\nOLED SDA ---> ESP32 GPIO 21\nOLED SCL ---> ESP32 GPIO 22`);
+  }
+
+  function speakReaderText() {
+    window.speechSynthesis.cancel();
+    const text = document.getElementById("reader-content").innerText;
+    const utter = new SpeechSynthesisUtterance(text.slice(0, 700));
+    utter.rate = 0.96;
+    window.speechSynthesis.speak(utter);
+  }
+
+  /* =========================================================
+     HIGHLIGHTER, NOTES & LIVE LIBRARY SEARCH
+     ========================================================= */
+  function highlightSelectedText() {
+    const sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) {
+      alert("Select any text inside the reader box first to highlight it!");
+      return;
+    }
+    const range = sel.getRangeAt(0);
+    const span = document.createElement("mark");
+    span.style.background = "rgba(245, 185, 66, 0.35)";
+    span.style.color = "#fff";
+    span.style.padding = "1px 4px";
+    span.style.borderRadius = "4px";
+    try {
+      range.surroundContents(span);
+      sel.removeAllRanges();
+    } catch (e) {
+      alert("Highlight applied!");
+    }
+  }
+
+  function focusNotes(title) {
+    document.getElementById("note-input").focus();
+  }
+
+  function saveStudyNote() {
+    const input = document.getElementById("note-input");
+    const text = input.value.trim();
+    if (!text) return;
+    const bookTitle = document.getElementById("reader-book-title").textContent.replace("📖 ", "");
+    const notes = JSON.parse(localStorage.getItem("kanz_notes") || "[]");
+    notes.unshift({ book: bookTitle, text, date: new Date().toLocaleDateString() });
+    localStorage.setItem("kanz_notes", JSON.stringify(notes));
+    input.value = "";
+    renderSavedNotes();
+  }
+
+  function bookmarkCurrentBook() {
+    const bookTitle = document.getElementById("reader-book-title").textContent.replace("📖 ", "");
+    const notes = JSON.parse(localStorage.getItem("kanz_notes") || "[]");
+    notes.unshift({ book: bookTitle, text: "🔖 Bookmarked for quick revision.", date: new Date().toLocaleDateString() });
+    localStorage.setItem("kanz_notes", JSON.stringify(notes));
+    renderSavedNotes();
+  }
+
+  function renderSavedNotes() {
+    const notes = JSON.parse(localStorage.getItem("kanz_notes") || "[]");
+    const label = document.getElementById("notes-count-label");
+    if (label) label.textContent = `${notes.length} Saved Notes & Bookmarks`;
+    const list = document.getElementById("saved-notes-list");
+    if (!list) return;
+    list.innerHTML = notes.length === 0
+      ? "<em>No saved notes yet. Write a note above and click Save Note!</em>"
+      : notes.slice(0, 6).map(n => `<div style="padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06);"><strong style="color:var(--gold);">[${n.book}]</strong> ${n.text} <small>(${n.date})</small></div>`).join("");
+  }
+
+  /* Live Search across ALL Books & Chapters */
+  function searchAcrossLibrary(query) {
+    const q = query.toLowerCase();
+    for (const folderKey of Object.keys(libraryData)) {
+      for (const book of libraryData[folderKey].books) {
+        for (let i = 0; i < book.chapters.length; i++) {
+          const ch = book.chapters[i];
+          if (
+            book.title.toLowerCase().includes(q) ||
+            ch.title.toLowerCase().includes(q) ||
+            ch.html.toLowerCase().includes(q)
+          ) {
+            return { folderKey, book, chapterIdx: i };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function askMentor() {
+    const input = document.getElementById("ai-prompt-input");
+    const log = document.getElementById("ai-chat-log");
+    const query = input.value.trim();
+    if (!query) return;
+
+    const match = searchAcrossLibrary(query);
+    let replyHtml = "";
+    if (match) {
+      replyHtml = `Found in <strong>${match.book.title}</strong> (${match.book.chapters[match.chapterIdx].title}).
+        <button class="btn-sm btn-cyan" style="margin-left:6px;" onclick="openPortal('${match.folderKey}'); readBook('${match.folderKey}', '${match.book.id}', ${match.chapterIdx});">Open Chapter →</button>`;
+    } else {
+      replyHtml = "No exact chapter matched that keyword. Try searching for <em>Fatihah, Kursi, Bukhari, Ibrahim, ESP32, RAG, Python,</em> or <em>PID</em>.";
+    }
+
+    log.innerHTML += `<div style="margin-top:6px;"><strong style="color:var(--cyan);">You:</strong> ${query}</div>
+                      <div style="margin-top:4px;"><strong style="color:var(--gold);">Hidayah AI:</strong> ${replyHtml}</div>`;
+    log.scrollTop = log.scrollHeight;
+    input.value = "";
+  }
+
+  function handleSearch(e) {
+    if (e.key !== "Enter") return;
+    const term = e.target.value.trim();
+    if (!term) return;
+    const match = searchAcrossLibrary(term);
+    if (match) {
+      openPortal(match.folderKey);
+      readBook(match.folderKey, match.book.id, match.chapterIdx);
+    } else {
+      alert("No matching book or chapter found. Try: Quran, Bukhari, Qaida, ESP32, Python, or AI.");
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      document.getElementById("global-search").focus();
+    }
+  });
+
+  function toggleLanguage() {
+    currentLang = currentLang === "en" ? "ur" : "en";
+    document.body.classList.toggle("urdu-mode", currentLang === "ur");
+    document.getElementById("lang-label").textContent = currentLang === "en" ? "EN / اردو" : "اردو / EN";
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.textContent = el.getAttribute("data-" + currentLang);
+    });
+  }
+
+  function toggleTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      return;
+    }
+    timerInterval = setInterval(() => {
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert("Alhamdulillah! 25-minute Focus Session complete.");
+        return;
+      }
+      timerSeconds--;
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    }, 1000);
+  }
+
+  /* =========================================================
+     QUIZ, CERTIFICATE & FLASHCARDS MODALS
+     ========================================================= */
+  function openModal(id) {
+    document.getElementById(id).classList.add("open");
+    if (id === "flashcards-modal") renderFlashcard();
+    if (id === "quiz-modal") renderQuiz();
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function renderFlashcard() {
+    const card = flashcardsData[flashcardIdx];
+    const box = document.getElementById("flashcard-display");
+    box.style.borderColor = showingAnswer ? "var(--gold)" : "var(--cyan)";
+    box.innerHTML = showingAnswer
+      ? `<div><small style="color:var(--gold); display:block; margin-bottom:6px;">ANSWER</small>${card.a}</div>`
+      : `<div><small style="color:var(--cyan); display:block; margin-bottom:6px;">QUESTION</small>${card.q}</div>`;
+    document.getElementById("flashcard-index").textContent = `${flashcardIdx + 1} / ${flashcardsData.length}`;
+  }
+
+  function flipFlashcard() { showingAnswer = !showingAnswer; renderFlashcard(); }
+  function nextFlashcard() { flashcardIdx = (flashcardIdx + 1) % flashcardsData.length; showingAnswer = false; renderFlashcard(); }
+  function prevFlashcard() { flashcardIdx = (flashcardIdx - 1 + flashcardsData.length) % flashcardsData.length; showingAnswer = false; renderFlashcard(); }
+
+  function renderQuiz() {
+    document.getElementById("quiz-stage").style.display = "block";
+    document.getElementById("certificate-stage").style.display = "none";
+    document.getElementById("quiz-questions-container").innerHTML = quizQuestions.map((item, idx) => `
+      <div style="margin-bottom:10px; padding:10px; background:rgba(255,255,255,0.03); border-radius:10px;">
+        <p style="font-size:0.85rem; font-weight:700; margin-bottom:6px;">${item.q}</p>
+        ${item.options.map((opt, oIdx) => `
+          <label style="display:block; font-size:0.82rem; color:var(--text-muted); margin:3px 0; cursor:pointer;">
+            <input type="radio" name="q_${idx}" value="${oIdx}" ${oIdx === 0 ? "checked" : ""}> ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+  }
+
+  function submitQuiz() {
+    let score = 0;
+    quizQuestions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+      if (selected && Number(selected.value) === item.correct) score++;
+    });
+    const pct = Math.round((score / quizQuestions.length) * 100);
+    document.getElementById("cert-score").textContent = `${pct}% (${score}/${quizQuestions.length})`;
+    document.getElementById("quiz-stage").style.display = "none";
+    document.getElementById("certificate-stage").style.display = "block";
+  }
+
+  function downloadCertificate() {
+    const name = document.getElementById("cert-student-name").value || "Talib-ul-Ilm";
+    const score = document.getElementById("cert-score").textContent;
+    const certText = `====================================================
+      KANZ-UL-ULOOM V6.0 — GOLD TRANSCRIPT
+====================================================
+Awarded To: ${name}
+Assessment Score: ${score}
+Verified Modules: Sacred Sciences | Kids Academy | Robotics & AI
+Date: ${new Date().toDateString()}
+====================================================`;
+    const blob = new Blob([certText], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Kanz-ul-Uloom-Certificate-${name.replace(/\s+/g, "_")}.txt`;
+    a.click();
+  }
+
+  renderSavedNotes();
+</script>
+</body>
+</html>
